@@ -1,0 +1,280 @@
+:root {
+  --accent: rgba(255, 255, 255, 0.95);
+  --muted: rgba(255, 255, 255, 0.65);
+  --input-bg: #ffffff;
+  --input-height: 34px; /* Reduced from 28px to match mockup */
+  --card-width: 380px;
+  --success-color: rgba(76, 175, 80, 0.9);
+  --error-color: rgba(244, 67, 54, 0.9);
+  --input-border: #0b2430; /* New from mockup */
+}
+
+/* Full-page background */
+.liu-login {
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #073969; 
+  background-image: url('../assets/back.png');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  background-attachment: fixed;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 15%;
+}
+
+/* Main wrapper */
+.login-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  padding: 40px 0;
+  max-height: 100vh;
+  overflow: hidden;
+}
+
+/* Header without logo */
+.liu-header {
+  text-align: center;
+  margin-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.university-name {
+  text-align: center;
+}
+
+.main-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--accent);
+  margin-bottom: 5px;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.sub-title {
+  font-size: 14px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+/* The login card - COMPLETELY TRANSPARENT */
+.login-card {
+  width: var(--card-width);
+  padding: 30px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  color: var(--accent);
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+}
+
+/* Hide scrollbar for the card */
+.login-card::-webkit-scrollbar {
+  display: none;
+}
+
+.login-card {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+/* REPLACE this existing rule: */
+.login-form label {
+  font-size: 14px;
+  color: white;
+  margin-bottom: 8px;
+  display: block;
+  font-weight: 500;
+  text-shadow: 1px 1px 2px rgba(225, 222, 222, 0.5);
+}
+
+/* WITH this more specific rule: */
+.login-card .login-form .form-group label {
+  font-size: 14px;
+  color: white !important; /* Force white color */
+  margin-bottom: 8px;
+  display: block;
+  font-weight: 500;
+  text-shadow: 1px 1px 2px rgba(225, 222, 222, 0.5);
+}
+/* NEW INPUT STYLES like the mockup */
+.login-form input {
+  width: 100%;
+  height: var(--input-height);
+  padding: 6px 10px;
+  font-size: 16px;
+  border-radius: 2px; /* Changed from 4px to 2px like mockup */
+  background: var(--input-bg);
+  border: 2px solid var(--input-border); /* Thicker border like mockup */
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6), 0 2px 4px rgba(0, 0, 0, 0.45); /* Inset shadow like mockup */
+  outline: none;
+  box-sizing: border-box;
+  color: #333;
+  transition: box-shadow 0.15s ease, transform 0.08s;
+}
+
+.login-form input:focus {
+  box-shadow: 0 4px 18px rgba(2, 8, 15, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.75); /* Focus shadow like mockup */
+  transform: translateY(-1px); /* Lift effect like mockup */
+  border-color: #062a3a;
+}
+
+/* Login button - kept original style */
+.btn-login {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  height: 38px;
+  font-size: 14px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--accent);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  font-weight: 500;
+}
+
+.btn-login:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Forgot password button */
+.forgot {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: none;
+  text-align: center;
+  margin-top: 15px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.2s ease;
+  cursor: pointer;
+  padding: 8px 0;
+}
+
+.forgot:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* Message styles */
+.message {
+  margin-top: 15px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.5);
+  text-shadow: none;
+}
+
+.message.success {
+  background: rgba(76, 175, 80, 0.8);
+  color: white;
+}
+
+.message.error {
+  background: rgba(244, 67, 54, 0.8);
+  color: white;
+}
+
+/* Test accounts section */
+.test-accounts {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.test-accounts h4 {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 12px 0;
+  font-weight: normal;
+  text-align: center;
+}
+
+.test-accounts ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: center;
+}
+
+.test-accounts li {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 3px 0;
+  font-family: 'Courier New', monospace;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .liu-login {
+    justify-content: center;
+    padding-right: 0;
+  }
+  
+  .login-wrapper {
+    padding: 20px;
+  }
+  
+  .main-title {
+    font-size: 20px;
+  }
+  
+  .sub-title {
+    font-size: 12px;
+  }
+  
+  .login-card {
+    width: 90%;
+    max-width: 380px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-title {
+    font-size: 18px;
+  }
+  
+  .sub-title {
+    font-size: 11px;
+  }
+  
+  .login-card {
+    padding: 25px 20px;
+  }
+  
+  .login-form input {
+    height: 32px;
+    font-size: 15px;
+  }
+}

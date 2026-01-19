@@ -1,0 +1,744 @@
+/* AdminCourses.css */
+
+/* Page Layout */
+.admin-courses-page {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Page Header & Tabs */
+.page-header {
+  margin-bottom: 30px;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 15px;
+}
+
+.page-header h1 {
+  margin: 0 0 20px 0;
+  color: #2c3e50;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  border-radius: 8px;
+  background: #f8f9fa;
+  padding: 5px;
+  width: fit-content;
+}
+
+.tab {
+  padding: 12px 24px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #6c757d;
+  transition: all 0.2s ease;
+  min-width: 180px;
+  text-align: center;
+}
+
+.tab:hover {
+  background: #e9ecef;
+  color: #495057;
+}
+
+.tab.active {
+  background: #4a6baf;
+  color: white;
+  box-shadow: 0 2px 4px rgba(74, 107, 175, 0.2);
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.filter-controls {
+  display: flex;
+  gap: 15px;
+  flex: 1;
+  min-width: 300px;
+}
+
+.search-input {
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  width: 100%;
+  max-width: 400px;
+  transition: border-color 0.2s;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #4a6baf;
+  box-shadow: 0 0 0 3px rgba(74, 107, 175, 0.1);
+}
+
+.semester-select {
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  background: white;
+  min-width: 200px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.add-btn, .bulk-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.add-btn {
+  background: #4a6baf;
+  color: white;
+}
+
+.add-btn:hover {
+  background: #3a5a9f;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(74, 107, 175, 0.3);
+}
+
+.bulk-btn {
+  background: #28a745;
+  color: white;
+}
+
+.bulk-btn:hover {
+  background: #218838;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+
+/* Loading State */
+.loading {
+  text-align: center;
+  padding: 50px;
+  font-size: 16px;
+  color: #6c757d;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+/* Empty States */
+.empty-message, .empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #6c757d;
+  background: #f8f9fa;
+  border-radius: 8px;
+  margin: 10px 0;
+}
+
+.empty-state button {
+  margin-top: 15px;
+  padding: 8px 20px;
+  background: #4a6baf;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Data Tables */
+.data-table, .sections-master-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.data-table th, .sections-master-table th {
+  background: #4a6baf;
+  color: white;
+  text-align: left;
+  padding: 15px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.data-table td, .sections-master-table td {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+}
+
+.data-table tr:hover, .sections-master-table tr:hover {
+  background: #f8f9fa;
+}
+
+/* Course Info in Sections Table */
+.course-info strong {
+  display: block;
+  color: #2c3e50;
+}
+
+.course-name {
+  font-size: 12px;
+  color: #6c757d;
+  margin-top: 2px;
+}
+
+/* Offering Cards */
+.offerings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.offering-card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border: 1px solid #e9ecef;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.offering-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.offering-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.offering-header h3 {
+  margin: 0 0 10px 0;
+  color: #2c3e50;
+  font-size: 18px;
+}
+
+.offering-meta {
+  display: flex;
+  gap: 20px;
+  font-size: 13px;
+  color: #6c757d;
+  flex-wrap: wrap;
+}
+
+.offering-meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.offering-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Status Badges */
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-badge.draft {
+  background: #ffc107;
+  color: #212529;
+}
+
+.status-badge.published {
+  background: #28a745;
+  color: white;
+}
+
+.status-active {
+  color: #28a745;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.status-btn, .add-section-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.status-btn {
+  background: #6c757d;
+  color: white;
+}
+
+.status-btn:hover {
+  background: #5a6268;
+}
+
+.add-section-btn {
+  background: #17a2b8;
+  color: white;
+}
+
+.add-section-btn:hover {
+  background: #138496;
+}
+
+/* Offering Details */
+.offering-details {
+  background: #f8f9fa;
+  padding: 12px 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.detail-row {
+  display: flex;
+  gap: 25px;
+  font-size: 13px;
+  color: #495057;
+  flex-wrap: wrap;
+}
+
+/* Sections List */
+.sections-list {
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+}
+
+.sections-list h4 {
+  margin: 0 0 15px 0;
+  color: #2c3e50;
+  font-size: 16px;
+}
+
+.load-sections-btn {
+  padding: 6px 15px;
+  background: #e9ecef;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  margin-bottom: 15px;
+  transition: all 0.2s ease;
+}
+
+.load-sections-btn:hover {
+  background: #dee2e6;
+}
+
+.sections-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.sections-table th {
+  background: #f8f9fa;
+  color: #495057;
+  padding: 10px 15px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.sections-table td {
+  padding: 10px 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.no-sections {
+  text-align: center;
+  color: #6c757d;
+  font-style: italic;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 6px;
+}
+
+/* Section Badge */
+.section-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: #e3f2fd;
+  color: #1976d2;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Enrollment Indicator */
+.enrollment {
+  font-weight: 600;
+}
+
+.enrollment.full {
+  color: #dc3545;
+}
+
+/* Instructor Info */
+.instructor-email {
+  font-size: 11px;
+  color: #6c757d;
+  margin-top: 2px;
+}
+
+/* Action Buttons */
+.edit-btn, .delete-btn, .assign-btn {
+  padding: 5px 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  margin-right: 5px;
+  transition: all 0.2s ease;
+}
+
+.edit-btn {
+  background: #ffc107;
+  color: #212529;
+}
+
+.edit-btn:hover {
+  background: #e0a800;
+}
+
+.delete-btn {
+  background: #dc3545;
+  color: white;
+}
+
+.delete-btn:hover {
+  background: #c82333;
+}
+
+.assign-btn {
+  background: #17a2b8;
+  color: white;
+}
+
+.assign-btn:hover {
+  background: #138496;
+}
+
+.section-actions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+/* Modals */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal {
+  background: white;
+  border-radius: 8px;
+  padding: 30px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.modal.large-modal {
+  max-width: 800px;
+}
+
+.modal h2 {
+  margin: 0 0 25px 0;
+  color: #2c3e50;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* Form Groups */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #495057;
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #4a6baf;
+  box-shadow: 0 0 0 3px rgba(74, 107, 175, 0.1);
+}
+
+/* Sections Form in Modal */
+.sections-form {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 6px;
+  margin: 25px 0;
+}
+
+.sections-form h3 {
+  margin: 0 0 20px 0;
+  color: #495057;
+  font-size: 16px;
+}
+
+.section-form-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+  align-items: flex-end;
+  padding: 15px;
+  background: white;
+  border-radius: 6px;
+  border: 1px solid #eee;
+}
+
+.section-form-row .form-group {
+  flex: 1;
+  margin-bottom: 0;
+  min-width: 0;
+}
+
+.remove-section-btn {
+  padding: 8px 15px;
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.remove-section-btn:hover {
+  background: #c82333;
+}
+
+.add-another-btn {
+  padding: 10px 20px;
+  background: transparent;
+  color: #4a6baf;
+  border: 1px dashed #4a6baf;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.2s ease;
+}
+
+.add-another-btn:hover {
+  background: rgba(74, 107, 175, 0.1);
+  border-style: solid;
+}
+
+/* Modal Notes */
+.modal-notes {
+  background: #e7f4e4;
+  border: 1px solid #28a745;
+  border-radius: 6px;
+  padding: 15px;
+  margin: 20px 0;
+  font-size: 13px;
+  color: #155724;
+}
+
+.modal-notes p {
+  margin: 5px 0;
+}
+
+/* Modal Actions */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.modal-actions button {
+  padding: 10px 25px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.save-btn {
+  background: #4a6baf;
+  color: white;
+}
+
+.save-btn:hover {
+  background: #3a5a9f;
+  transform: translateY(-1px);
+}
+
+.cancel-btn {
+  background: #6c757d;
+  color: white;
+}
+
+.cancel-btn:hover {
+  background: #5a6268;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .admin-courses-page {
+    padding: 15px;
+  }
+  
+  .tabs {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .tab {
+    min-width: 0;
+  }
+  
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .filter-controls {
+    min-width: 100%;
+  }
+  
+  .action-buttons {
+    justify-content: flex-start;
+  }
+  
+  .offering-header {
+    flex-direction: column;
+  }
+  
+  .offering-actions {
+    justify-content: flex-start;
+  }
+  
+  .detail-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .section-form-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .modal {
+    padding: 20px;
+  }
+  
+  .modal-actions {
+    flex-direction: column;
+  }
+  
+  .modal-actions button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-header h1 {
+    font-size: 24px;
+  }
+  
+  .tab {
+    padding: 10px 15px;
+  }
+  
+  .add-btn, .bulk-btn {
+    padding: 8px 15px;
+    font-size: 13px;
+  }
+  
+  .data-table th,
+  .data-table td,
+  .sections-master-table th,
+  .sections-master-table td {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+  
+  .offering-meta {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .offering-actions {
+    gap: 8px;
+  }
+  
+  .status-btn, .add-section-btn, .edit-btn, .delete-btn, .assign-btn {
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+}

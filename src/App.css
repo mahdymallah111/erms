@@ -1,38 +1,663 @@
-.App {
+/* ===== GLOBAL STYLES ===== */
+.app-container {
+  min-height: 100vh;
+  background: #f4f6f9;
+}
+
+/* ===== NAVIGATION ===== */
+.main-nav {
+  background: #2c3e50;
+  color: white;
+  padding: 15px;
+}
+
+.user-welcome {
+  margin-right: 20px;
+}
+
+.logout-btn {
+  float: right;
+  padding: 8px 16px;
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background: #c0392b;
+}
+
+/* ===== DASHBOARD PANELS ===== */
+.admin-panel,
+.coordinator-panel,
+.instructor-panel,
+.student-panel {
+  padding: 40px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.panel-description {
+  margin: 20px 0;
+  color: #666;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.admin-link,
+.coordinator-link,
+.student-link {
+  font-size: 20px;
+  color: #2980b9;
+  text-decoration: none;
+  margin: 0 10px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+.admin-link:hover,
+.coordinator-link:hover,
+.student-link:hover {
+  color: #1c5985;
+  text-decoration: underline;
+}
+
+.generate-schedule-btn {
+  padding: 15px 30px;
+  font-size: 18px;
+  margin-top: 20px;
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.generate-schedule-btn:hover {
+  background: #219653;
+}
+
+/* ===== AUTH & ACCESS MESSAGES ===== */
+.auth-error,
+.access-denied {
+  padding: 30px;
+  text-align: center;
+}
+
+/* ===== COMMON TABLE STYLES ===== */
+.courses-table,
+.students-table,
+.instructors-table,
+.rooms-table,
+.enrollments-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  margin-top: 20px;
+}
+
+.table-header {
+  background: #34495e;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.table-header th {
+  padding: 12px;
+  text-align: left;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.table-row {
+  border-bottom: 1px solid #ddd;
+}
+
+.table-row td {
+  padding: 12px;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+/* ===== COMMON BUTTON STYLES ===== */
+.add-course-btn,
+.add-student-btn,
+.add-instructor-btn,
+.add-room-btn {
+  padding: 12px 24px;
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.add-course-btn:hover,
+.add-student-btn:hover,
+.add-instructor-btn:hover,
+.add-room-btn:hover {
+  background: #219653;
+}
+
+.edit-btn {
+  background: #3498db;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+.edit-btn:hover {
+  background: #2980b9;
+}
+
+.delete-btn {
+  background: #e74c3c;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #c0392b;
+}
+
+.enroll-btn {
+  background: #8e44ad;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.enroll-btn:hover {
+  background: #733d90;
+}
+
+.unenroll-btn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  margin-left: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.unenroll-btn:hover {
+  background: #c0392b;
+}
+
+/* ===== MODAL STYLES ===== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  width: 500px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* ===== FORM STYLES ===== */
+.course-form,
+.student-form,
+.instructor-form,
+.room-form,
+.enroll-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+}
+
+.form-actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.save-btn {
+  padding: 10px 20px;
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.save-btn:hover {
+  background: #219653;
+}
+
+.cancel-btn {
+  padding: 10px 20px;
+  background: #95a5a6;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.cancel-btn:hover {
+  background: #7f8c8d;
+}
+
+/* ===== SPECIFIC COMPONENT STYLES ===== */
+
+/* Admin Courses */
+.admin-courses {
+  padding: 30px;
+}
+
+.department-cell {
+  padding: 12px;
+}
+
+/* Admin Students & Coordinator Students */
+.admin-students,
+.coordinator-students {
+  padding: 30px;
+}
+
+.enrollments-cell {
+  padding: 12px;
+}
+
+.enrollments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.enrollment-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+
+.no-enrollments {
+  color: #7f8c8d;
+  font-style: italic;
+}
+
+.department-info {
+  margin: 10px 0;
+  padding: 10px;
+  background: #ecf0f1;
+  border-radius: 4px;
+}
+
+/* Admin Instructors */
+.admin-instructors {
+  padding: 30px;
+}
+
+/* Admin Rooms */
+.admin-rooms {
+  padding: 30px;
+}
+
+.seats-cell {
+  padding: 12px;
+  font-size: 14px;
+}
+
+.status-cell {
+  padding: 12px;
+  text-transform: capitalize;
+}
+
+/* Coordinator Courses */
+.coordinator-courses {
+  padding: 30px;
+}
+
+/* Student Courses */
+.student-courses {
+  padding: 30px;
+}
+
+.student-info-card {
+  margin-bottom: 20px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #3498db;
+}
+
+.course-code {
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.course-name {
+  color: #34495e;
+}
+
+.semester {
+  color: #7f8c8d;
+}
+
+.credits-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #3498db;
+  color: white;
+  font-size: 12px;
+}
+
+.midterm-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #f39c12;
+  color: white;
+  font-size: 12px;
+}
+
+.final-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #e74c3c;
+  color: white;
+  font-size: 12px;
+}
+
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #27ae60;
+  color: white;
+  font-size: 12px;
+}
+
+.enrollment-summary {
+  margin-top: 20px;
+  padding: 15px;
+  background: #e8f5e8;
+  border-radius: 8px;
+  border-left: 4px solid #27ae60;
+}
+
+.no-enrollments {
+  text-align: center;
+  padding: 40px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  color: #7f8c8d;
+}
+
+/* Status Badges */
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: white;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.status-active {
+  background: #27ae60;
+}
+
+.status-inactive {
+  background: #e74c3c;
+}
+
+/* Loading States */
+.loading {
+  padding: 20px;
+  text-align: center;
+  color: #7f8c8d;
+  font-style: italic;
+}
+/* ===== SIDE NAVIGATION LAYOUT ===== */
+.app-with-sidebar {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Side Navigation */
+.side-nav {
+  width: 220px;
+  background: #2c3e50;
+  color: white;
+  padding: 15px 0;
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.side-nav-header {
+  padding: 0 15px 20px 20px;
+  border-bottom: 1px solid #34495e;
+  margin-bottom: 20px;
+}
+
+.user-welcome {
+  margin-bottom: 10px;
+}
+
+.user-info {
+  font-size: 14px;
+  color: #bdc3c7;
+}
+
+.side-nav-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.side-nav-item {
+  margin: 0;
+}
+
+.side-nav-link {
+  display: block;
+  padding: 12px 20px;
+  color: #ecf0f1;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border-left: 4px solid transparent;
+}
+
+.side-nav-link:hover {
+  background: #34495e;
+  color: white;
+  border-left-color: #3498db;
+}
+
+.side-nav-link.active {
+  background: #34495e;
+  color: white;
+  border-left-color: #3498db;
+}
+
+.logout-btn-sidebar {
+  width: calc(100% - 40px);
+  margin: 20px;
+  padding: 10px;
+  background: #83a1b8;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.logout-btn-sidebar:hover {
+  background:#506271;
+}
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  margin-left: 250px;
+  background: #f4f6f9;
+  min-height: 100vh;
+}
+
+/* Remove old nav styles */
+.main-nav {
+  display: none;
+}
+
+/* ===== RESPONSIVE DESIGN FOR SIDEBAR ===== */
+@media (max-width: 768px) {
+  .app-with-sidebar {
+    flex-direction: column;
   }
-  to {
-    transform: rotate(360deg);
+  
+  .side-nav {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+  
+  .main-content {
+    margin-left: 0;
+  }
+  
+  .side-nav-menu {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  
+  .side-nav-item {
+    flex: 1;
+    min-width: 120px;
+  }
+  
+  .side-nav-link {
+    text-align: center;
+    border-left: none;
+    border-bottom: 4px solid transparent;
+  }
+  
+  .side-nav-link:hover,
+  .side-nav-link.active {
+    border-left: none;
+    border-bottom-color: #3498db;
   }
 }
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .admin-panel,
+  .coordinator-panel,
+  .instructor-panel,
+  .student-panel,
+  .admin-courses,
+  .admin-students,
+  .admin-instructors,
+  .admin-rooms,
+  .coordinator-courses,
+  .coordinator-students,
+  .student-courses {
+    padding: 20px;
+  }
+
+  .modal-content {
+    width: 90%;
+    padding: 20px;
+  }
+
+  .courses-table,
+  .students-table,
+  .instructors-table,
+  .rooms-table,
+  .enrollments-table {
+    font-size: 14px;
+  }
+
+  .table-header th,
+  .table-row td {
+    padding: 8px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .enrollment-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .unenroll-btn {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-nav {
+    padding: 10px;
+    text-align: center;
+  }
+
+  .user-welcome {
+    display: block;
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+
+  .logout-btn {
+    float: none;
+    width: 100%;
+  }
+
+  .admin-link,
+  .coordinator-link,
+  .student-link {
+    display: block;
+    margin: 10px 0;
+    font-size: 18px;
+  }
+
+  .courses-table,
+  .students-table,
+  .instructors-table,
+  .rooms-table,
+  .enrollments-table {
+    display: block;
+    overflow-x: auto;
+  }
+} 
